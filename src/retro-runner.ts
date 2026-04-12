@@ -9,7 +9,7 @@
  */
 
 import { execFile } from 'node:child_process'
-import { writeFile, unlink, mkdtemp } from 'node:fs/promises'
+import { writeFile, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { buildRetroPrompt, RETRO_OUTPUT_SCHEMA } from './retro-prompt.js'
@@ -130,10 +130,7 @@ export async function runRetro(
     return result
   } finally {
     // Cleanup temp files
-    await Promise.all([
-      unlink(promptPath).catch(() => {}),
-      unlink(tempDir).catch(() => {}),  // rmdir on empty dir
-    ])
+    await rm(tempDir, { recursive: true, force: true }).catch(() => {})
   }
 }
 

@@ -24,6 +24,7 @@
 
 import { createReadStream } from 'node:fs'
 import { createInterface } from 'node:readline'
+import { basename } from 'node:path'
 
 /** One normalized event from a transcript, ready for serialization. */
 export type NormalizedEvent =
@@ -175,7 +176,7 @@ export async function parseTranscript(
   }
 
   // Derive project name from cwd (last path component)
-  const projectName = cwd ? cwd.split('/').filter(Boolean).pop() ?? 'unknown' : 'unknown'
+  const projectName = (cwd && basename(cwd)) || 'unknown'
 
   return { events, metadata: { cwd, projectName } }
 }
@@ -410,7 +411,7 @@ function compactToolUse(event: Extract<NormalizedEvent, { kind: 'tool-use' }>): 
 
   switch (toolName) {
     case 'Read':
-      return `TOOL-CALL: Read [${toolUseId}] ${str(input['file_path'])}${input['offset'] ? ` lines ${input['offset']}-${Number(input['offset']) + Number(input['limit'] ?? '?')}` : ''}`
+      return `TOOL-CALL: Read [${toolUseId}] ${str(input['file_path'])}${input['offset'] != null ? ` lines ${input['offset']}-${input['limit'] != null ? Number(input['offset']) + Number(input['limit']) : '?'}` : ''}`
     case 'Edit':
       return `TOOL-CALL: Edit [${toolUseId}] ${str(input['file_path'])} (${str(input['old_string']).length} → ${str(input['new_string']).length} chars)`
     case 'Write':
