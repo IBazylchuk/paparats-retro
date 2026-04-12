@@ -1,0 +1,23 @@
+{
+  "name": "paparats-retro",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Self-learning loop for Claude Code. Offline retro agent extracts engineering mistakes from completed session transcripts and feeds them back into future sessions.",
+  "type": "module",
+  "bin": {
+    "retro": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "retro": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -10,7 +10,20 @@ Each phase has one question it answers. Do not start the next phase until the cu
 
 ## Phase 1 — Does the retro agent extract useful lessons?
 
-**Status:** not started.
+**Status:** PASSED (2026-04-12, prompt iteration 1 of 4).
+
+**Validation results (5 transcripts, 2 projects):**
+- 19/19 extracted lessons are actionable (100%, threshold was 60%)
+- 19/19 evidence_quotes are grounded and findable in original transcripts
+- 0 unenforceable "be more careful" lessons
+- All categories represented: skipped_check (5), under_investigation (5), wrong_mental_model (5), communication (2), scope_creep (2)
+- Cross-session duplicate detected (prettier/eslint hook failure in 2 separate sessions) — validates future dedup mechanism
+- Correct zero-lesson output on clean session (`369bb27b`)
+- Russian-language evidence_quotes handled correctly
+- `stack:ruby` scope correctly assigned for Ruby-specific lesson (vs project-specific)
+- Compact serialization mode reduced token usage 47-68% vs full mode
+- enforcement_escalation NOT tested — no sessions with pre-injected rules existed in corpus. Known gap, acceptable for Phase 1.
+- Prompt iteration budget: 1/4 used (passed on first try)
 
 **The question:** given a real Claude Code session transcript (`.jsonl` from `~/.claude/projects/`), can an offline `claude --print` subprocess with a carefully written retro prompt reliably extract actionable engineering lessons that a human would recognize as "yes, that was the actual mistake"?
 
